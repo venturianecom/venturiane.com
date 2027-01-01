@@ -54,11 +54,20 @@ npm run smoke:production
 
 ## Deployment
 
-Every push to `master` is validated, built, and deployed automatically with
-GitHub Pages. Astro writes the production site to `dist`, which is the only
-directory uploaded by the workflow. After deployment, a production smoke test
-verifies the localized pages, blog posts, metadata assets, robots file, and
-sitemap on the custom domain.
+Cloudflare Pages builds and deploys every push to `master` automatically. The
+`venturiane-com` project runs `npm run build` with the Node.js version from
+`.node-version` and publishes `dist`.
+
+GitHub Actions runs the validation pipeline on every pull request and on every
+push to `master`. Cloudflare does not wait for that result, so merge through a
+pull request with a passing `validate` check.
+
+After a deployment, run the production smoke test to verify the localized pages,
+blog posts, metadata assets, robots file, and sitemap on the custom domain:
+
+```sh
+npm run smoke:production
+```
 
 ## Project structure
 
@@ -73,7 +82,7 @@ sitemap on the custom domain.
 - `public/style.css` contains the visual design.
 - `tests` contains production-output tests.
 - `e2e` contains Playwright browser tests.
-- `.github/workflows/deploy-pages.yml` validates and publishes the site.
+- `.github/workflows/ci.yml` validates pull requests and pushes to `master`.
 
 ## Adding a blog post
 
